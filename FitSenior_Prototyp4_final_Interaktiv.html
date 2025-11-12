@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSenior Prototyp</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .prototype-wrapper {
+            max-width: 1600px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .prototype-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .prototype-title {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .prototype-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .authors {
+            font-size: 14px;
+            color: #94a3b8;
+            padding: 12px 24px;
+            background: #f8fafc;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .device-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .phone-frame {
+            background: #1e293b;
+            border-radius: 48px;
+            padding: 16px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.3),
+                inset 0 2px 8px rgba(255,255,255,0.1);
+            position: relative;
+            width: 390px;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: #0f172a;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            position: relative;
+            height: 800px;
+        }
+
+        .screen {
+            display: none;
+            height: 100%;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 50px;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Screen Content */
+        .screen-content {
+            flex: 1;
+            padding: 32px 24px;
+            overflow-y: auto;
+        }
+
+        /* Typography */
+        .screen-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .screen-subtitle {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #334155;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            font-size: 24px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-text {
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0369a1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Exercise List */
+        .exercise-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .exercise-item:hover {
+            border-color: #667eea;
+            transform: translateX(4px);
+        }
+
+        .exercise-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .exercise-meta {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Filters */
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border-radius: 24px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Video Player */
+        .video-player {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 16px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            color: white;
+        }
+
+        .video-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .timer-display {
+            background: rgba(0,0,0,0.5);
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #f1f5f9;
+            border-radius: 12px;
+            height: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.3s;
+        }
+
+        /* Contact List */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .contact-phone {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Icons using Unicode */
+        .icon {
+            display: inline-flex;
+            font-style: normal;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 24px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Success Screen */
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: white;
+            margin: 0 auto 24px;
+        }
+
+        /* Therapist Card */
+        .therapist-card {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .therapist-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 16px;
+        }
+
+        .therapist-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .therapist-title {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        /* AI Notes */
+        .ai-notes {
+            background: #fffef0;
+            border: 2px solid #fef3c7;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ai-notes-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-notes-content {
+            font-size: 15px;
+            color: #78716c;
+            line-height: 1.6;
+        }
+
+        /* Settings Toggle */
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .setting-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .setting-icon {
+            width: 48px;
+            height: 48px;
+            background: #f0f4ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .setting-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .toggle {
+            width: 56px;
+            height: 32px;
+            background: #10b981;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .toggle::after {
+            content: '';
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            transition: all 0.3s;
+        }
+
+        /* Emergency GPS */
+        .gps-indicator {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gps-icon {
+            font-size: 28px;
+        }
+
+        .gps-text {
+            flex: 1;
+        }
+
+        .gps-status {
+            font-size: 14px;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 4px;
+        }
+
+        .gps-coords {
+            font-size: 13px;
+            color: #78716c;
+        }
+
+        /* Scrollbar */
+        .screen-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        /* Navigation Info */
+        .nav-info {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .nav-info-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .nav-info-text {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .device-container {
+                flex-direction: column;
+            }
+            
+            .phone-frame {
+                width: 100%;
+                max-width: 390px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="prototype-wrapper">
+        <div class="prototype-header">
+            <h1 class="prototype-title">FitSenior</h1>
+            <p class="prototype-subtitle">Interaktiver App-Prototyp • Klicken Sie auf Buttons zum Navigieren</p>
+            <div class="authors">Jan Kaindlstorfer & Paul Rainer • FH Wien • November 2025</div>
+        </div>
+
+        <div class="device-container">
+            <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    
+                    <!-- Screen 1: Onboarding -->
+                    <div class="screen active" id="screen-onboarding">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Willkommen bei FitSenior</h1>
+                            <p class="screen-subtitle">Passen Sie die App an Ihre Bedürfnisse an für optimale Lesbarkeit und Bedienbarkeit.</p>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-icon">◐</div>
+                                    <div class="setting-label">Schriftgröße: Groß</div>
+                                </div>
+                                <div class="toggle"></div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-icon">◉</div>
+                                    <div class="setting-label">Hoher Kontrast</div>
+                                </div>
+                                <div class="toggle"></div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-icon">♪</div>
+                                    <div class="setting-label">Sprachausgabe</div>
+                                </div>
+                                <div class="toggle"></div>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="navigateTo('screen-dashboard')">
+                                <span class="icon">→</span>
+                                Weiter zum Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 2: Dashboard -->
+                    <div class="screen" id="screen-dashboard">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Guten Tag, Maria! ☀︎</h1>
+                            <p class="screen-subtitle">Bereit für Ihr heutiges Training?</p>
+
+                            <div class="stat-grid">
+                                <div class="stat-box">
+                                    <div class="stat-value">5</div>
+                                    <div class="stat-label">Tage Streak</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value">+12%</div>
+                                    <div class="stat-label">Balance</div>
+                                </div>
+                            </div>
+
+                            <div class="card" onclick="navigateTo('screen-exercises')">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">⚡︎</span>
+                                    Heutiges Training
+                                </div>
+                                <p class="card-text">Balance & Mobilität • 15 Minuten</p>
+                                <span class="badge badge-success" style="margin-top: 12px;">
+                                    <span>✓</span> Empfohlen
+                                </span>
+                            </div>
+
+                            <div class="card" onclick="navigateTo('screen-progress')">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">◐</span>
+                                    Ihr Fortschritt
+                                </div>
+                                <p class="card-text">Letzte Woche: 4 von 5 Trainings abgeschlossen</p>
+                            </div>
+
+                            <div class="card" onclick="navigateTo('screen-telehealth')">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">◎</span>
+                                    Therapeuten-Termin
+                                </div>
+                                <p class="card-text">Nächster Video-Call: Morgen, 10:00 Uhr</p>
+                            </div>
+
+                            <div class="ai-notes">
+                                <div class="ai-notes-title">
+                                    <span>✦</span> KI-Empfehlung
+                                </div>
+                                <div class="ai-notes-content">
+                                    Basierend auf Ihren letzten Trainings empfehlen wir mehr Balance-Übungen zur Sturzprävention.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bottom-nav">
+                            <div class="nav-item active">
+                                <div class="nav-icon">◆</div>
+                                <div>Home</div>
+                            </div>
+                            <div class="nav-item" onclick="navigateTo('screen-exercises')">
+                                <div class="nav-icon">◉</div>
+                                <div>Training</div>
+                            </div>
+                            <div class="nav-item" onclick="navigateTo('screen-emergency')">
+                                <div class="nav-icon">◈</div>
+                                <div>Notfall</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 3: Exercise Selection -->
+                    <div class="screen" id="screen-exercises">
+                        <div class="status-bar">
+                            <span onclick="navigateTo('screen-dashboard')" style="cursor: pointer;">← Zurück</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Übungen wählen</h1>
+                            <p class="screen-subtitle">Filtern Sie nach Ihren Bedürfnissen</p>
+
+                            <div class="filter-row">
+                                <button class="filter-btn active">Alle</button>
+                                <button class="filter-btn">◐ Gelenkschonend</button>
+                                <button class="filter-btn">◎ Balance</button>
+                                <button class="filter-btn">◉ Mobilität</button>
+                            </div>
+
+                            <div class="exercise-item" onclick="navigateTo('screen-training')">
+                                <div class="exercise-icon">⬡</div>
+                                <div class="exercise-info">
+                                    <div class="exercise-name">Gleichgewicht verbessern</div>
+                                    <div class="exercise-meta">8 Min • Leicht • Balance</div>
+                                </div>
+                                <span style="font-size: 24px; color: #cbd5e1;">→</span>
+                            </div>
+
+                            <div class="exercise-item" onclick="navigateTo('screen-training')">
+                                <div class="exercise-icon">◬</div>
+                                <div class="exercise-info">
+                                    <div class="exercise-name">Sanfte Kniebeugung</div>
+                                    <div class="exercise-meta">5 Min • Leicht • Gelenkschonend</div>
+                                </div>
+                                <span style="font-size: 24px; color: #cbd5e1;">→</span>
+                            </div>
+
+                            <div class="exercise-item" onclick="navigateTo('screen-training')">
+                                <div class="exercise-icon">◉</div>
+                                <div class="exercise-info">
+                                    <div class="exercise-name">Arm-Kreisen</div>
+                                    <div class="exercise-meta">4 Min • Sehr Leicht • Mobilität</div>
+                                </div>
+                                <span style="font-size: 24px; color: #cbd5e1;">→</span>
+                            </div>
+
+                            <div class="exercise-item">
+                                <div class="exercise-icon">◐</div>
+                                <div class="exercise-info">
+                                    <div class="exercise-name">Becken-Stabilisation</div>
+                                    <div class="exercise-meta">10 Min • Mittel • Balance</div>
+                                </div>
+                                <span style="font-size: 24px; color: #cbd5e1;">→</span>
+                            </div>
+
+                            <div class="exercise-item">
+                                <div class="exercise-icon">◓</div>
+                                <div class="exercise-info">
+                                    <div class="exercise-name">Schulter-Dehnung</div>
+                                    <div class="exercise-meta">6 Min • Leicht • Mobilität</div>
+                                </div>
+                                <span style="font-size: 24px; color: #cbd5e1;">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 4: Training Active -->
+                    <div class="screen" id="screen-training">
+                        <div class="status-bar">
+                            <span onclick="navigateTo('screen-exercises')" style="cursor: pointer;">← Zurück</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Gleichgewicht verbessern</h1>
+                            
+                            <div class="video-player">
+                                <div class="video-placeholder">
+                                    <div class="video-icon">▶︎</div>
+                                    <div style="color: rgba(255,255,255,0.7); font-size: 16px;">Video-Anleitung wird abgespielt</div>
+                                </div>
+                            </div>
+
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 35%;"></div>
+                            </div>
+
+                            <div class="timer-display">02:48</div>
+
+                            <div class="ai-notes" style="background: #f0f9ff; border-color: #bae6fd;">
+                                <div class="ai-notes-title" style="color: #0369a1;">
+                                    <span>✦</span> KI-Feedback
+                                </div>
+                                <div class="ai-notes-content" style="color: #475569;">
+                                    Sehr gut! Ihre Balance hat sich um 5% verbessert seit letzter Woche.
+                                </div>
+                            </div>
+
+                            <button class="btn btn-danger">
+                                <span class="icon" style="font-size: 28px;">◼︎</span>
+                                Pause
+                            </button>
+
+                            <button class="btn btn-secondary" onclick="navigateTo('screen-completed')">
+                                <span class="icon">✓</span>
+                                Übung beenden
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 5: Telehealth -->
+                    <div class="screen" id="screen-telehealth">
+                        <div class="status-bar">
+                            <span onclick="navigateTo('screen-dashboard')" style="cursor: pointer;">← Zurück</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Therapeuten-Termin</h1>
+                            <p class="screen-subtitle">Video-Beratung mit Ihrem Physiotherapeuten</p>
+
+                            <div class="therapist-card">
+                                <div class="therapist-avatar">◎</div>
+                                <div class="therapist-name">Dr. Martin Schmidt</div>
+                                <div class="therapist-title">Physiotherapeut • 15 Jahre Erfahrung</div>
+                                <span class="badge badge-info">
+                                    <span>◉</span> Online
+                                </span>
+                            </div>
+
+                            <div class="ai-notes">
+                                <div class="ai-notes-title">
+                                    <span>✦</span> KI-Vorbereitung für Gespräch
+                                </div>
+                                <div class="ai-notes-content">
+                                    • Letzte Problembereiche: Leichte Knieschmerzen<br>
+                                    • Balance-Score: +12% in 2 Wochen<br>
+                                    • Empfohlene Themen: Knie-Übungen intensivieren
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">◷</span>
+                                    Nächster Termin
+                                </div>
+                                <p class="card-text">Morgen, 10:00 Uhr • 30 Minuten</p>
+                            </div>
+
+                            <button class="btn btn-primary">
+                                <span class="icon" style="font-size: 24px;">◉</span>
+                                Video-Call starten
+                            </button>
+
+                            <button class="btn btn-secondary" onclick="navigateTo('screen-dashboard')">
+                                <span class="icon">←</span>
+                                Zurück zum Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 6: Training Completed -->
+                    <div class="screen" id="screen-completed">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <span>⚡︎ 95%</span>
+                        </div>
+                        <div class="screen-content" style="text-align: center;">
+                            <div class="success-icon">✓</div>
+                            
+                            <h1 class="screen-title">Training abgeschlossen!</h1>
+                            <p class="screen-subtitle">Großartige Leistung, Maria!</p>
+
+                            <div class="stat-grid" style="margin: 32px 0;">
+                                <div class="stat-box">
+                                    <div class="stat-value">8:12</div>
+                                    <div class="stat-label">Trainingszeit</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value">+3%</div>
+                                    <div class="stat-label">Balance Score</div>
+                                </div>
+                            </div>
+
+                            <div class="ai-notes" style="text-align: left; background: #f0fdf4; border-color: #bbf7d0;">
+                                <div class="ai-notes-title" style="color: #166534;">
+                                    <span>✦</span> KI-Analyse
+                                </div>
+                                <div class="ai-notes-content" style="color: #475569;">
+                                    Ihr Balance-Score hat sich um 3% verbessert! Sie machen hervorragende Fortschritte. Empfehlung: Morgen Pause, dann Balance-Übungen Level 2.
+                                </div>
+                            </div>
+
+                            <button class="btn btn-success" onclick="navigateTo('screen-progress')">
+                                <span class="icon">◐</span>
+                                Fortschritt ansehen
+                            </button>
+
+                            <button class="btn btn-secondary" onclick="navigateTo('screen-dashboard')">
+                                <span class="icon">←</span>
+                                Zurück zum Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 7: Emergency -->
+                    <div class="screen" id="screen-emergency">
+                        <div class="status-bar" style="background: #ef4444;">
+                            <span onclick="navigateTo('screen-dashboard')" style="cursor: pointer;">← Zurück</span>
+                            <span>NOTFALL-MODUS</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title" style="color: #ef4444;">Notfall & Hilfe</h1>
+                            <p class="screen-subtitle">Schneller Zugriff auf wichtige Kontakte</p>
+
+                            <div class="gps-indicator">
+                                <div class="gps-icon">◎</div>
+                                <div class="gps-text">
+                                    <div class="gps-status">GPS Aktiv</div>
+                                    <div class="gps-coords">Wien, Österreich • 48.2082° N, 16.3738° E</div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-danger" style="margin-bottom: 32px;">
+                                <span class="icon" style="font-size: 32px;">⚠︎</span>
+                                NOTFALL RUFEN
+                            </button>
+
+                            <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 16px;">Notfallkontakte</h3>
+
+                            <div class="contact-item">
+                                <div class="contact-avatar">S</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Sophie Huber (Tochter)</div>
+                                    <div class="contact-phone">+43 664 123 4567</div>
+                                </div>
+                                <span style="font-size: 28px; color: #10b981;">☎︎</span>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-avatar">P</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Peter Huber (Sohn)</div>
+                                    <div class="contact-phone">+43 699 987 6543</div>
+                                </div>
+                                <span style="font-size: 28px; color: #10b981;">☎︎</span>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-avatar">H</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Hausarzt Dr. Müller</div>
+                                    <div class="contact-phone">+43 1 234 5678</div>
+                                </div>
+                                <span style="font-size: 28px; color: #10b981;">☎︎</span>
+                            </div>
+
+                            <div class="ai-notes" style="background: #fef3c7; border-color: #fbbf24;">
+                                <div class="ai-notes-title" style="color: #92400e;">
+                                    <span>◈</span> Sturzerkennung Aktiv
+                                </div>
+                                <div class="ai-notes-content">
+                                    Bei erkanntem Sturz werden automatisch Ihre Notfallkontakte benachrichtigt und GPS-Koordinaten übermittelt.
+                                </div>
+                            </div>
+
+                            <button class="btn btn-secondary" onclick="navigateTo('screen-dashboard')">
+                                <span class="icon">←</span>
+                                Zurück zur Übersicht
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen 8: Progress -->
+                    <div class="screen" id="screen-progress">
+                        <div class="status-bar">
+                            <span onclick="navigateTo('screen-dashboard')" style="cursor: pointer;">← Zurück</span>
+                            <span>⚡︎ 100%</span>
+                        </div>
+                        <div class="screen-content">
+                            <h1 class="screen-title">Ihr Fortschritt</h1>
+                            <p class="screen-subtitle">Letzte 30 Tage</p>
+
+                            <div class="stat-grid">
+                                <div class="stat-box">
+                                    <div class="stat-value">18</div>
+                                    <div class="stat-label">Trainings</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label">Minuten</div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">◐</span>
+                                    Balance Score
+                                </div>
+                                <div style="margin: 16px 0;">
+                                    <div style="font-size: 48px; font-weight: 800; color: #10b981;">+24%</div>
+                                    <div style="color: #64748b; font-size: 15px;">Verbesserung seit Beginn</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 75%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-title">
+                                    <span style="font-size: 28px;">◉</span>
+                                    Mobilität
+                                </div>
+                                <div style="margin: 16px 0;">
+                                    <div style="font-size: 48px; font-weight: 800; color: #0ea5e9;">+18%</div>
+                                    <div style="color: #64748b; font-size: 15px;">Verbesserung seit Beginn</div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 60%; background: linear-gradient(135deg, #0ea5e9, #06b6d4);"></div>
+                                </div>
+                            </div>
+
+                            <div class="ai-notes" style="background: #f0fdf4; border-color: #bbf7d0;">
+                                <div class="ai-notes-title" style="color: #166534;">
+                                    <span>✦</span> KI-Einschätzung
+                                </div>
+                                <div class="ai-notes-content" style="color: #475569;">
+                                    Exzellenter Fortschritt! Ihr Sturzrisiko hat sich um ca. 20% reduziert. Machen Sie weiter so!
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="navigateTo('screen-dashboard')">
+                                <span class="icon">←</span>
+                                Zurück zum Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigation Info Panel -->
+            <div class="nav-info">
+                <h3 class="nav-info-title">Prototyp-Navigation</h3>
+                <p class="nav-info-text" style="margin-bottom: 16px;">
+                    Dieser interaktive Prototyp demonstriert alle Kernfunktionen von FitSenior. 
+                    Klicken Sie auf Buttons und Karten, um zwischen den Screens zu navigieren.
+                </p>
+                
+                <div style="margin: 20px 0; padding: 16px; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                    <strong style="color: #1e293b; display: block; margin-bottom: 8px;">Verfügbare Screens:</strong>
+                    <div style="font-size: 14px; color: #64748b; line-height: 2;">
+                        1️⃣ Onboarding & Einstellungen<br>
+                        2️⃣ Dashboard & Übersicht<br>
+                        3️⃣ Übungsauswahl & Filter<br>
+                        4️⃣ Training mit KI-Feedback<br>
+                        5️⃣ Telemedizin-Termin<br>
+                        6️⃣ Training abgeschlossen<br>
+                        7️⃣ Notfall & GPS-Tracking<br>
+                        8️⃣ Fortschritts-Analyse
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: #f0f9ff; border-radius: 8px; border: 2px solid #bae6fd;">
+                    <strong style="color: #0369a1; display: block; margin-bottom: 8px;">✦ KI-Features sichtbar:</strong>
+                    <div style="font-size: 14px; color: #475569; line-height: 1.8;">
+                        • Adaptive Trainingsempfehlungen<br>
+                        • Echtzeit-Feedback während Übungen<br>
+                        • Therapeuten-Vorbereitung<br>
+                        • Sturzerkennung & GPS-Ortung<br>
+                        • Fortschritts-Analyse
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: #fffef0; border-radius: 8px; border: 2px solid #fef3c7;">
+                    <strong style="color: #92400e; display: block; margin-bottom: 8px;">⚠︎ Hinweis:</strong>
+                    <div style="font-size: 14px; color: #78716c; line-height: 1.6;">
+                        Dies ist ein Low-Fidelity-Prototyp. Final-Design würde hochauflösende 
+                        Videos, echte Therapeuten-Profile und vollständiges Tracking beinhalten.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show target screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Scroll to top
+            document.getElementById(screenId).querySelector('.screen-content').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
